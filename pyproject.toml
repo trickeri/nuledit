@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "nuledit"
+version = "0.0.1"
+description = "Voice-controlled and agentic AI editing for a forked Kdenlive, over D-Bus."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "trickeri" }]
+keywords = ["kdenlive", "video-editing", "voice", "asr", "mcp", "dbus"]
+
+# Core stays dependency-light so the package imports cross-platform.
+dependencies = []
+
+[project.optional-dependencies]
+# Linux runtime: talk to the Kdenlive fork's D-Bus scripting interface.
+dbus = ["dbus-next>=0.2.3"]
+# Realtime command path (constrained-grammar streaming recognizer).
+voice = ["vosk>=0.3.45", "sounddevice>=0.4.6"]
+# Agent path: expose editing tools to an LLM.
+mcp = ["mcp>=1.0.0"]
+dev = ["pytest>=8", "ruff>=0.5", "mypy>=1.10"]
+
+[project.scripts]
+nuledit-mcp = "nuledit.mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/nuledit"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
