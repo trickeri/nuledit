@@ -7,6 +7,15 @@
 
 ---
 
+## ✅ Decisions locked (updated 2026-06-15)
+
+- **Linux-only.** This plugin drives Kdenlive over **D-Bus**, so it requires the **built Linux fork** running on the Arch/4090 box. There is no Windows path — building and running happen on Arch. Windows is not a target for NulEdit.
+- **Modify Kdenlive freely.** The earlier "keep the diff tiny" guidance was for easy upstream rebases; the new direction is to **build a proper embedded experience** (scriptable interface + GUI affordances) even if the diff grows. Still keep changes on the `nuldrums` branch and rebase from `master`.
+- **Sibling captioning** (NulCaption) is **Vulkan-only whisper.cpp** and already works (see its PLAN). The realtime command path here stays on **VOSK** (CPU streaming, constrained grammar) for latency — that's independent of the captioning GPU choice.
+- **Done so far (pure-Python, cross-platform, tested):** deterministic intent matcher + command grammar (`nuledit.voice`). Everything touching D-Bus/Qt is Linux build work.
+
+---
+
 ## ⚠️ PHASE 0 — PRE-FLIGHT RESEARCH (AGENT: DO THIS BEFORE WRITING CODE)
 
 This plan references third-party prior art and version-specific facts that change frequently. **Verify all of the following and update the plan inline with findings before implementation. Do not assume any of the asserted details below are still current.**
